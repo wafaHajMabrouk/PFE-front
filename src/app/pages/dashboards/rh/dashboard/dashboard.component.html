@@ -1,0 +1,77 @@
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <h2>Dashboard Admin</h2>
+    <p>Vue globale des statistiques</p>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <div class="card blue">
+      
+      <div>
+        <h4>Total Candidatures</h4>
+        <p>{{ formatNumber(stats.totalCandidatures) }}</p>
+      </div>
+    </div>
+
+    <div class="card green">
+
+      <div>
+        <h4>Acceptées</h4>
+        <p>{{ formatNumber(stats.candidaturesAcceptees) }}</p>
+      </div>
+    </div>
+
+    <div class="card orange">
+
+      <div>
+        <h4>Nouvelles</h4>
+        <p>{{ formatNumber(stats.candidaturesNouvelles) }}</p>
+      </div>
+    </div>
+
+    <div class="card purple">
+
+      <div>
+        <h4>Entretiens</h4>
+        <p>{{ formatNumber(stats.entretiensPlanifies) }}</p>
+      </div>
+    </div>
+
+    <div class="card light-blue">
+
+      <div>
+        <h4>Ouvertes</h4>
+        <p>{{ formatNumber(stats.offresOuvertes) }}</p>
+      </div>
+    </div>
+
+    <div class="card red">
+
+      <div>
+        <h4>Fermées</h4>
+        <p>{{ formatNumber(stats.offresFermees) }}</p>
+      </div>
+    </div>
+
+    <div class="card gray">
+
+      <div>
+        <h4>Notifications</h4>
+        <p>{{ formatNumber(stats.notificationsEnvoyees) }}</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="chart-card">
+    <h3>Statistiques des candidatures</h3>
+
+
+    <canvas #chartCanvas></canvas>
+  </div>
+
+</div>

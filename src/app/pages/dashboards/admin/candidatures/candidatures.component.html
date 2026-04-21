@@ -1,0 +1,76 @@
+<div class="candidatures-container">
+  <!-- En-tête avec titre et bouton actualiser -->
+  <div class="header">
+
+    <button class="btn-refresh" (click)="loadCandidatures()" [disabled]="loading">
+      Actualiser
+    </button>
+  </div>
+
+  <!-- État de chargement avec skeleton -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <div class="skeleton-table">
+      <div class="skeleton-row" *ngFor="let _ of [1,2,3,4,5]">
+        <div class="skeleton-cell"></div>
+        <div class="skeleton-cell"></div>
+        <div class="skeleton-cell"></div>
+        <div class="skeleton-cell"></div>
+        <div class="skeleton-cell"></div>
+        <div class="skeleton-cell"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="error-message">
+    <span class="error-icon"></span>
+    <span>{{ errorMessage }}</span>
+    <button class="btn-retry" (click)="loadCandidatures()">Réessayer</button>
+  </div>
+
+  <!-- Tableau des candidatures (affiché si pas de chargement et données) -->
+  <div *ngIf="!loading && candidatures.length > 0" class="table-responsive">
+    <table class="candidature-table">
+      <thead>
+        <tr>
+
+          <th>Candidat</th>
+          <th>Offre</th>
+          <th>Statut</th>
+          <th>Score</th>
+
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of candidatures">
+
+          <td class="candidate-cell">{{ c.candidateName || '-' }}</td>
+          <td class="offer-cell">{{ c.offreTitle || '-' }}</td>
+          <td>
+            <span [ngClass]="getStatutClass(c.status)">
+              {{ getStatutLabel(c.status) }}
+            </span>
+          </td>
+          <td>
+            <span *ngIf="c.score !== null && c.score !== undefined"
+                  class="score-pill"
+                  [ngClass]="getScoreClass(c.score)">
+              {{ c.score }}
+            </span>
+            <span *ngIf="c.score === null || c.score === undefined" class="score-neutral">
+              –
+            </span>
+          </td>
+          
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="!loading && !errorMessage && candidatures.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <p>Aucune candidature trouvée.</p>
+  </div>
+</div>

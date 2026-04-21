@@ -1,0 +1,60 @@
+<div class="p-6 md:p-8 bg-gradient-to-br from-slate-50 to-gray-100 min-h-screen font-sans">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- En-tête -->
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-800">Liste des offres d'emploi</h1>
+      <p class="text-slate-500">Toutes les offres disponibles</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="flex justify-center py-12">
+      <div class="animate-spin rounded-full h-10 w-10 border-4 border-indigo-500 border-t-transparent"></div>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl">
+      {{ error }}
+    </div>
+
+    <!-- Grille de cartes (sans boutons) -->
+    <div *ngIf="!loading && !error" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let offre of filteredOffres"
+           class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col">
+
+        <!-- Contenu de la carte -->
+        <div class="p-5 flex-1">
+          <div class="flex justify-between items-start">
+            <h3 class="text-lg font-bold text-slate-800 truncate">{{ offre.titre }}</h3>
+            <span [class]="getStatusClass(offre.statut)" class="px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap">
+              {{ getStatusLabel(offre.statut) }}
+            </span>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center text-sm text-slate-600">
+              <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l5 5a2 2 0 01.586 1.414V19a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z" />
+              </svg>
+              <span>Catégorie : {{ offre.categorie || 'Non définie' }}</span>
+            </div>
+            <div class="flex items-center text-sm text-slate-600">
+              <svg class="w-4 h-4 mr-2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Date limite : {{ offre.dateLimite | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aucun bouton d'action -->
+      </div>
+
+      <!-- Message si aucune offre -->
+      <div *ngIf="filteredOffres.length === 0" class="col-span-full text-center py-12 text-slate-400">
+        Aucune offre trouvée
+      </div>
+    </div>
+
+  </div>
+</div>

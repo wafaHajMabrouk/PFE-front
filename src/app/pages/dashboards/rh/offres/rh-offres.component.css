@@ -1,0 +1,214 @@
+.offres-container {
+  padding: 30px;
+  background: linear-gradient(135deg, #f5f7ff, #eaf1ff);
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= TOOLBAR ================= */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(25,118,210,0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(25,118,210,0.35);
+}
+
+/* ================= LIST GRID ================= */
+.offres-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ================= CARD ================= */
+.offre-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.offre-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* top blue line */
+.offre-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background: #1976d2;
+}
+
+/* ================= TITLE ================= */
+.card-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1976d2; /* BLEU + GRAS */
+}
+
+/* ================= DESCRIPTION ================= */
+.card-body p {
+  color: #555;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ================= BADGES ================= */
+.badges {
+  margin-top: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 6px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.categorie {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.motcle {
+  background: #ede7f6;
+  color: #6a1b9a;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+/* BOTH BUTTONS BLUE */
+.btn-edit,
+.btn-delete {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+  background: #0d47a1;
+  transform: scale(1.05);
+}
+
+/* ================= MODAL ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 450px;
+  max-width: 95%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ================= FORM ================= */
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 6px rgba(25,118,210,0.2);
+  outline: none;
+}
+
+/* ================= FORM ACTIONS ================= */
+.actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.actions button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  background: #e0e0e0;
+}
+
+.actions button:last-child {
+  background: #1976d2;
+  color: white;
+}
+
+/* ================= ERROR ================= */
+.error {
+  color: #f44336;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .offres-list {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-content {
+    width: 90%;
+  }
+}

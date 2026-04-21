@@ -1,0 +1,157 @@
+<div class="rapports-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div class="title-section">
+      <h2>Gestion des rapports</h2>
+      <p class="subtitle">Créez, gérez et consultez vos rapports d'activité</p>
+    </div>
+
+    <div class="header-actions">
+      <div class="view-toggle">
+        <button class="toggle-btn" [class.active]="viewMode === 'table'" (click)="viewMode = 'table'">
+          Tableau
+        </button>
+        <button class="toggle-btn" [class.active]="viewMode === 'cards'" (click)="viewMode = 'cards'">
+           Cartes
+        </button>
+      </div>
+      <button class="btn-primary" (click)="openCreateModal()">
+        <span class="btn-icon"></span>
+        Nouveau rapport
+      </button>
+    </div>
+  </div>
+
+  <!-- Barre de filtres -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <span class="search-icon"></span>
+      <input type="text" placeholder="Rechercher par titre ou description..."
+             [(ngModel)]="searchTerm" (input)="onSearch()">
+    </div>
+
+    <div class="filter-group">
+      <label>Date de création</label>
+      <input type="date" [(ngModel)]="dateFilterStart" (change)="applyFilters()">
+      <span class="date-separator">—</span>
+      <input type="date" [(ngModel)]="dateFilterEnd" (change)="applyFilters()">
+    </div>
+
+    <div class="sort-group">
+      <label>Trier par</label>
+      <select [(ngModel)]="sortBy" (change)="applyFilters()">
+        <option value="date_desc"> Plus récent</option>
+        <option value="date_asc"> Plus ancien</option>
+        <option value="title_asc"> Titre (A-Z)</option>
+        <option value="title_desc">Titre (Z-A)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <span class="alert-icon"></span>
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <span class="alert-icon"></span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading && !rapports.length" class="loading-container">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- VUE TABLEAU -->
+  <div *ngIf="!loading && filteredRapports.length > 0 && viewMode === 'table'" class="table-responsive">
+    <table class="rapport-table">
+      <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Date de création</th>
+          <th style="width: 120px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rapport of paginatedRapports">
+          <td class="title-cell">{{ rapport.titre }}</td>
+          <td class="description-cell">{{ rapport.description || '—' }}</td>
+          <td class="date-cell">{{ rapport.dateCreation | date:'dd/MM/yyyy' }}</td>
+          <td class="actions-cell">
+            <button class="btn-edit" (click)="openEditModal(rapport)" title="Modifier">✏️</button>
+            <button class="btn-delete" (click)="deleteRapport(rapport.id!)" title="Supprimer">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- VUE CARTES -->
+  <div *ngIf="!loading && filteredRapports.length > 0 && viewMode === 'cards'" class="cards-grid">
+    <div class="rapport-card" *ngFor="let rapport of paginatedRapports">
+      <div class="card-header">
+        <h3 class="card-title">{{ rapport.titre }}</h3>
+        <div class="card-actions">
+          <button class="btn-edit-card" (click)="openEditModal(rapport)" title="Modifier">✏️</button>
+          <button class="btn-delete-card" (click)="deleteRapport(rapport.id!)" title="Supprimer">🗑️</button>
+        </div>
+      </div>
+      <div class="card-description">
+        {{ rapport.description || 'Aucune description fournie.' }}
+      </div>
+      <div class="card-footer">
+        <span class="card-date">{{ rapport.dateCreation | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!loading && filteredRapports.length > 0" class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 1">« Précédent</button>
+    <span>Page {{ currentPage }} sur {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Suivant »</button>
+
+    <select [(ngModel)]="pageSize" (change)="resetPagination()">
+      <option [value]="5">5 par page</option>
+      <option [value]="10">10 par page</option>
+      <option [value]="20">20 par page</option>
+    </select>
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="!loading && filteredRapports.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>Aucun rapport trouvé</h3>
+    <p *ngIf="searchTerm || dateFilterStart || dateFilterEnd">Essayez de modifier vos filtres de recherche.</p>
+    <p *ngIf="!searchTerm && !dateFilterStart && !dateFilterEnd">Commencez par créer votre premier rapport.</p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ editingRapport ? ' Modifier le rapport' : ' Créer un nouveau rapport' }}</h3>
+      <button class="modal-close" (click)="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Titre <span class="required">*</span></label>
+        <input type="text" [(ngModel)]="formRapport.titre" placeholder="Ex: Rapport mensuel - Mars 2026">
+      </div>
+      <div class="form-group">
+        <label>Description <span class="required">*</span></label>
+        <textarea [(ngModel)]="formRapport.description" rows="6"
+                  placeholder="Décrivez le contenu et l'objectif de ce rapport..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+      <button class="btn-save" (click)="saveRapport()" [disabled]="loading || !formRapport.titre?.trim() || !formRapport.description?.trim()">
+        {{ loading ? 'Enregistrement...' : (editingRapport ? 'Mettre à jour' : 'Créer le rapport') }}
+      </button>
+    </div>
+  </div>
+</div>

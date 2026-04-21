@@ -1,0 +1,71 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Modifier l\'utilisateur' : 'Créer un utilisateur' }}</h2>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <form (ngSubmit)="onSubmit()" *ngIf="!loading">
+    <div class="form-grid">
+      <div>
+        <label>Nom *</label>
+        <input type="text" [(ngModel)]="user.nom" name="nom" required>
+      </div>
+      <div>
+        <label>Prénom *</label>
+        <input type="text" [(ngModel)]="user.prenom" name="prenom" required>
+      </div>
+      <div>
+        <label>Email *</label>
+        <input type="email" [(ngModel)]="user.email" name="email" required>
+      </div>
+      <div>
+        <label>Mot de passe {{ isEditMode ? '(laisser vide pour ne pas changer)' : '*' }}</label>
+        <input type="password" [(ngModel)]="user.password" name="password">
+      </div>
+      <div>
+        <label>Rôle *</label>
+        <select [(ngModel)]="user.role" name="role" (change)="onRoleChange()" required>
+          <option value="CANDIDATE">Candidat</option>
+          <option value="RECRUTEUR">Recruteur</option>
+          <option value="RH">Ressources Humaines</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Champs spécifiques -->
+    <div *ngIf="user.role === 'CANDIDATE'">
+      <h3>Informations candidat</h3>
+      <div class="form-grid">
+        <div><label>Adresse</label><input type="text" [(ngModel)]="user.adresse" name="adresse"></div>
+        <div><label>Compétences</label><input type="text" [(ngModel)]="user.competences" name="competences"></div>
+        <div><label>Niveau d'expérience</label><input type="text" [(ngModel)]="user.niveauExperience" name="niveauExperience"></div>
+      </div>
+    </div>
+
+    <div *ngIf="user.role === 'RECRUTEUR'">
+      <h3>Informations recruteur</h3>
+      <div class="form-grid">
+        <div><label>Entreprise</label><input type="text" [(ngModel)]="user.entreprise" name="entreprise"></div>
+        <div><label>Poste</label><input type="text" [(ngModel)]="user.poste" name="poste"></div>
+        <div><label>Site de l'entreprise</label><input type="text" [(ngModel)]="user.siteEntreprise" name="siteEntreprise"></div>
+      </div>
+    </div>
+
+    <div *ngIf="user.role === 'RH'">
+      <h3>Informations RH</h3>
+      <div class="form-grid">
+        <div><label>Département</label><input type="text" [(ngModel)]="user.departement" name="departement"></div>
+        <div><label>Niveau de responsabilité</label><input type="text" [(ngModel)]="user.niveauResponsabilite" name="niveauResponsabilite"></div>
+      </div>
+    </div>
+
+    <div *ngIf="user.role === 'ADMIN'">
+      <h3>Informations administrateur</h3>
+      <div><label>Département</label><input type="text" [(ngModel)]="user.departement" name="departement"></div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-save" [disabled]="loading">{{ isEditMode ? 'Mettre à jour' : 'Créer' }}</button>
+      <button type="button" class="btn-cancel" (click)="router.navigate(['/admin/users'])">Annuler</button>
+    </div>
+  </form>
+</div>

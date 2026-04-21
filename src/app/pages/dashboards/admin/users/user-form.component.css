@@ -1,0 +1,63 @@
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h2 {
+  margin-bottom: 1.5rem;
+  color: #1e293b;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  color: #334155;
+}
+input, select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.1rem;
+  color: #3b82f6;
+}
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+.btn-save {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-save:hover {
+  background-color: #2563eb;
+}
+.btn-cancel {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.error {
+  background-color: #fee2e2;
+  color: #dc2626;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}

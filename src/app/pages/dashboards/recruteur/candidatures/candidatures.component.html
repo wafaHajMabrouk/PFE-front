@@ -1,0 +1,152 @@
+<div class="candidatures-container">
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <span>✓</span> {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <div>Chargement des candidatures...</div>
+  </div>
+
+  <!-- TABLE -->
+  <div *ngIf="!loading && candidatures.length > 0" class="table-responsive">
+
+    <table class="candidature-table">
+      <thead>
+        <tr>
+          <th>Candidat</th>
+          <th>Offre</th>
+          <th>Statut</th>
+          <th>Score IA</th>
+
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of candidatures; let i = index">
+
+          <td>{{ c.candidateName }}</td>
+
+          <td>{{ c.offreTitle || ('Offre ' + c.offreId) }}</td>
+
+          <td>
+            <span class="status-badge" [class]="getStatusClass(c.status)">
+              {{ getStatusLabel(c.status) }}
+            </span>
+          </td>
+
+          <td>
+            <span *ngIf="c.score !== null && c.score !== undefined">
+              {{ c.score.toFixed(2) }}%
+            </span>
+            <span *ngIf="c.score === null || c.score === undefined">—</span>
+          </td>
+
+          <td>
+
+        
+          </td>
+
+          <td class="actions-cell">
+
+            <!-- ANALYSE IA -->
+            <button
+              class="btn-analyse"
+              (click)="analyserCandidature(c.id!)"
+              [disabled]="analyzingId === c.id">
+
+              <span *ngIf="analyzingId === c.id">Analyse...</span>
+              <span *ngIf="analyzingId !== c.id">
+                🤖 Analyser
+              </span>
+            </button>
+
+            <!-- EDIT -->
+            <button
+              class="btn-edit"
+              (click)="updateCandidature(c)">
+              ✏️ Modifier
+            </button>
+
+            <!-- DELETE -->
+            <button
+              class="btn-delete"
+              (click)="deleteCandidature(c.id!, i)">
+              🗑 Supprimer
+            </button>
+
+            <!-- VIEW CV PDF -->
+            <button
+              class="btn-view-cv"
+              (click)="viewCV(c.id!)">
+              👁 Voir CV
+            </button>
+
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="!loading && candidatures.length === 0" class="empty-state">
+    <h3>Aucune candidature</h3>
+    <p>Les candidatures apparaîtront ici.</p>
+  </div>
+
+  <!-- MODAL EDIT (garde celui-ci uniquement) -->
+  <div class="modal-backdrop" *ngIf="editingCandidature">
+
+    <div class="modal">
+      <h3>Modifier candidature</h3>
+
+      <form #editForm="ngForm" (ngSubmit)="submitEdit()">
+
+        <div class="form-group">
+          <label>Statut</label>
+          <select [(ngModel)]="editingCandidature.status" name="status">
+            <option value="EN_ATTENTE">En attente</option>
+            <option value="ACCEPTE">Accepté</option>
+            <option value="REFUSE">Refusé</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Score IA</label>
+          <input type="number"
+                 [(ngModel)]="editingCandidature.score"
+                 name="score">
+        </div>
+
+        <div class="form-group">
+          <label>Décision IA</label>
+          <select [(ngModel)]="editingCandidature.decision"
+                  name="decision">
+            <option value="">—</option>
+            <option value="ACCEPTE">Accepté</option>
+            <option value="REFUSE">Refusé</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit">💾 Enregistrer</button>
+          <button type="button" (click)="cancelEdit()">❌ Annuler</button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>

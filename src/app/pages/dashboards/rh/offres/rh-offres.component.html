@@ -1,0 +1,88 @@
+<div class="offres-container">
+  <div class="toolbar">
+    <button class="btn-primary" (click)="openCreateModal()">
+      + Nouvelle offre
+    </button>
+  </div>
+
+  <!-- Liste des offres -->
+  <div class="offres-list">
+    <div class="offre-card" *ngFor="let offre of offres">
+      <div class="card-header">
+        <h3>{{ offre.titre }}</h3>
+      </div>
+      <div class="card-body">
+        <p>{{ offre.description }}</p>
+        <div class="badges">
+          <span class="badge categorie">{{ offre.categorie }}</span>
+          <span class="badge motcle">{{ offre.motCle }}</span>
+          <span *ngIf="offre.dateLimite" class="badge date">
+            Limite : {{ offre.dateLimite | date:'dd/MM/yyyy' }}
+          </span>
+          <span *ngIf="offre.maxCandidatures" class="badge max-candidatures">
+            Max : {{ offre.maxCandidatures }} candidatures
+          </span>
+          <span class="badge statut" [class.ouvert]="offre.statut === 'OUVERT'" [class.ferme]="offre.statut === 'FERME'">
+            {{ offre.statut === 'OUVERT' ? 'Ouvert' : 'Fermé' }}
+          </span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn-edit" (click)="openEditModal(offre)">Modifier</button>
+        <button class="btn-delete" (click)="onDelete(offre.id!)">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajout / Modification -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Créer une offre' : 'Modifier l\'offre' }}</h2>
+
+      <form [formGroup]="offreForm">
+        <label>Titre</label>
+        <input type="text" formControlName="titre">
+        <div class="error" *ngIf="offreForm.get('titre')?.touched && offreForm.get('titre')?.invalid">
+          Le titre est obligatoire.
+        </div>
+
+        <label>Description</label>
+        <textarea formControlName="description" rows="4"></textarea>
+        <div class="error" *ngIf="offreForm.get('description')?.touched && offreForm.get('description')?.invalid">
+          La description est obligatoire.
+        </div>
+
+        <label>Catégorie</label>
+        <select formControlName="categorie">
+          <option value="">-- Choisir une catégorie --</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+        <div class="error" *ngIf="offreForm.get('categorie')?.touched && offreForm.get('categorie')?.invalid">
+          La catégorie est obligatoire.
+        </div>
+
+        <label>Mot clé</label>
+        <input type="text" formControlName="motCle">
+        <div class="error" *ngIf="offreForm.get('motCle')?.touched && offreForm.get('motCle')?.invalid">
+          Le mot clé est obligatoire.
+        </div>
+
+        <!-- NOUVEAUX CHAMPS -->
+        <label>Date limite</label>
+        <input type="date" formControlName="dateLimite">
+        <small>Optionnelle. Si vide, l'offre n'expire pas par la date.</small>
+
+        <label>Nombre max de candidatures</label>
+        <input type="number" formControlName="maxCandidatures" min="1">
+        <small>Optionnel. Si vide, pas de limite numérique.</small>
+
+        <div class="actions">
+          <button type="button" (click)="closeModal()">Annuler</button>
+          <button type="button" (click)="onSubmit()" [disabled]="offreForm.invalid">
+            {{ modalMode === 'create' ? 'Créer' : 'Modifier' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

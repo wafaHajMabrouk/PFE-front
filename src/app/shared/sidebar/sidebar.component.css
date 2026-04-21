@@ -1,0 +1,100 @@
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;        /* fond blanc */
+  border-right: 1px solid #e5e7eb;
+  height: 100vh;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  z-index: 900;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-header {
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.user-info .avatar {
+  width: 48px;
+  height: 48px;
+  background: #3b82f6;             /* bleu pour l’avatar */
+  color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.user-info .role {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: #4b5563;                  /* gris foncé – lisible */
+}
+
+.menu {
+  list-style: none;
+  padding: 0.5rem 0;
+  margin: 0;
+}
+
+.menu li {
+  margin: 0;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1.5rem;
+  color: #1f2937;                  /* texte noir / gris très foncé */
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.menu a:hover {
+  background-color: #f3f4f6;       /* gris clair au survol */
+  color: #111827;
+}
+
+.menu a.active {
+  background-color: #eff6ff;       /* bleu très clair */
+  color: #1e40af;                 /* bleu foncé pour le texte actif */
+  border-left-color: #3b82f6;
+}
+
+.material-icons {
+  font-size: 1.2rem;
+  color: #4b5563;                 /* gris pour les icônes */
+}
+
+.menu a:hover .material-icons,
+.menu a.active .material-icons {
+  color: #3b82f6;                 /* bleu au survol / actif */
+}
+
+/* Responsive : sur mobile la sidebar est masquée */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    top: 0;
+    height: 100vh;
+    z-index: 1050;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-header {
+    padding-top: 80px;
+  }
+}

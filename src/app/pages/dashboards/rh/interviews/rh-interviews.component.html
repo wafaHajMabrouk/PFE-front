@@ -1,0 +1,56 @@
+<div class="interviews-container">
+  <div class="toolbar">
+    <button class="btn-primary" (click)="showModal = true; interviewForm.reset()">+ Nouvel entretien</button>
+  </div>
+
+  <full-calendar [options]="calendarOptions" [events]="calendarEvents"></full-calendar>
+
+  <!-- Modal -->
+  <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h2>Ajouter un entretien</h2>
+      <button class="modal-close" (click)="closeModal()">&times;</button>
+
+      <form [formGroup]="interviewForm">
+        <div class="form-group">
+          <label>Candidat *</label>
+          <select formControlName="candidatureId" required>
+            <option value="">-- Sélectionner un candidat accepté --</option>
+            <option *ngFor="let cand of candidates" [value]="cand.candidatureId">
+              {{ cand.candidateName || cand.name || 'Candidat sans nom' }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Recruteur *</label>
+          <select formControlName="recruteurId" required>
+            <option value="">-- Sélectionner un recruteur --</option>
+            <option *ngFor="let rec of recruteurs" [value]="rec.id">
+              {{ rec.prenom }} {{ rec.nom }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Type d'entretien *</label>
+          <select formControlName="type" required>
+            <option value="TECHNIQUE">Technique</option>
+            <option value="RH">RH</option>
+            <option value="MANAGERIAL">Managerial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date et heure *</label>
+          <input type="datetime-local" formControlName="dateHeure" step="60" required>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-secondary" (click)="closeModal()">Annuler</button>
+          <button type="button" class="btn-primary" (click)="onCreate()">Créer l'entretien</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

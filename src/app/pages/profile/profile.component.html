@@ -1,0 +1,78 @@
+<div class="profile-container">
+  <div class="header">
+    <h2>👤 Mon profil</h2>
+    <p>Gérez vos informations personnelles et votre sécurité</p>
+  </div>
+
+  <!-- État de chargement -->
+  <div *ngIf="loading && !user.id" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement du profil...</p>
+  </div>
+
+  <!-- Messages de feedback -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    <span class="alert-icon">✓</span> {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <span class="alert-icon">⚠️</span> {{ errorMessage }}
+  </div>
+
+  <!-- Contenu principal -->
+  <div *ngIf="!loading || user.id" class="profile-grid">
+    <!-- Carte : Informations personnelles -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">📝</span>
+        <h3>Informations personnelles</h3>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" [(ngModel)]="user.nom" placeholder="Votre nom">
+        </div>
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" [(ngModel)]="user.prenom" placeholder="Votre prénom">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" [(ngModel)]="user.email" placeholder="email@exemple.com">
+        </div>
+        <div class="form-group">
+          <label for="role">Rôle</label>
+          <input type="text" id="role" [(ngModel)]="user.role" disabled>
+          <small>Le rôle ne peut pas être modifié.</small>
+        </div>
+        <button class="btn-primary" (click)="saveProfile()" [disabled]="loading">
+          {{ loading ? 'Enregistrement...' : 'Enregistrer les modifications' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Carte : Sécurité -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🔐</span>
+        <h3>Sécurité du compte</h3>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label for="oldPassword">Ancien mot de passe</label>
+          <input type="password" id="oldPassword" [(ngModel)]="oldPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="newPassword">Nouveau mot de passe</label>
+          <input type="password" id="newPassword" [(ngModel)]="newPassword" placeholder="••••••••">
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirmer le nouveau mot de passe</label>
+          <input type="password" id="confirmPassword" [(ngModel)]="confirmPassword" placeholder="••••••••">
+        </div>
+        <button class="btn-secondary" (click)="changePassword()" [disabled]="loading">
+          {{ loading ? 'Changement...' : 'Changer le mot de passe' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

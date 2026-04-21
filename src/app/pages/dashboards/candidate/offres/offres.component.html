@@ -1,0 +1,135 @@
+<div class="offres-container">
+  <div class="header">
+    <h2>Nos Offres d'Emploi</h2>
+    <p>Consultez les offres disponibles et postulez en déposant votre CV</p>
+  </div>
+
+  <!-- ==================== FILTRES ==================== -->
+  <div class="filters-container">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Rechercher par mot-clé (titre, description...)"
+      class="search-input"
+      (keyup.enter)="applyFilters()">
+
+    <select [(ngModel)]="selectedCategorie" class="filter-select" (change)="applyFilters()">
+      <option value="">Toutes les catégories</option>
+      <option value="Informatique">Informatique</option>
+      <option value="Marketing">Marketing</option>
+      <option value="Finance">Finance</option>
+      <option value="RH">Ressources Humaines</option>
+      <option value="Management">Management</option>
+      <!-- Ajoute ici tes autres catégories -->
+    </select>
+
+    <select [(ngModel)]="selectedStatut" class="filter-select" (change)="applyFilters()">
+      <option value="">Tous les statuts</option>
+      <option value="OUVERT">Ouvert</option>
+      <option value="FERME">Fermé</option>
+    </select>
+
+    <label class="checkbox-label">
+      <input type="checkbox"
+             [(ngModel)]="ouvertesSeulement"
+             (change)="applyFilters()">
+      Afficher uniquement les offres ouvertes
+    </label>
+
+    <div class="filter-buttons">
+      <button (click)="applyFilters()" class="btn-filter">🔍 Appliquer</button>
+      <button (click)="resetFilters()" class="btn-reset">Réinitialiser</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Chargement des offres...</p>
+  </div>
+
+  <!-- Message d'erreur -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Liste des offres -->
+  <div *ngIf="!loading && offres.length > 0" class="offres-grid">
+    <div *ngFor="let offre of offres" class="offre-card">
+      <h3>{{ offre.titre }}</h3>
+      <p class="description">
+        {{ offre.description | slice:0:150 }}{{ offre.description.length > 150 ? '...' : '' }}
+      </p>
+
+      <div class="offre-info">
+        <span class="badge categorie">{{ offre.categorie }}</span>
+        <span class="badge motcle">{{ offre.motCle }}</span>
+
+        <span *ngIf="offre.dateLimite" class="badge date">
+          Limite : {{ offre.dateLimite | date:'dd/MM/yyyy' }}
+        </span>
+
+        <span *ngIf="offre.maxCandidatures" class="badge max-candidatures">
+          Max : {{ offre.maxCandidatures }}
+        </span>
+
+        <span class="badge statut"
+              [class.ouvert]="offre.statut === 'OUVERT'"
+              [class.ferme]="offre.statut === 'FERME'">
+          {{ offre.statut === 'OUVERT' ? '🟢 Ouvert' : '🔴 Fermé' }}
+        </span>
+      </div>
+
+      <button class="btn-postuler"
+              (click)="openPostulerModal(offre)"
+              [disabled]="offre.statut === 'FERME'">
+        {{ offre.statut === 'FERME' ? 'Offre fermée' : 'Postuler maintenant' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && offres.length === 0 && !errorMessage" class="empty-state">
+    <p>Aucune offre disponible pour le moment.</p>
+  </div>
+
+  <!-- ==================== MODAL DE POSTULATION ==================== -->
+  <div class="modal-overlay" *ngIf="selectedOffre" (click)="closeModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Postuler à : {{ selectedOffre.titre }}</h3>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Description :</strong></p>
+        <p>{{ selectedOffre.description }}</p>
+
+        <div *ngIf="selectedOffre.statut === 'FERME'" class="alert alert-warning">
+          Cette offre est fermée. Vous ne pouvez pas postuler.
+        </div>
+
+        <div class="form-group" *ngIf="selectedOffre.statut === 'OUVERT'">
+          <label for="cv">Télécharger votre CV (PDF uniquement)</label>
+          <input type="file"
+                 id="cv"
+                 accept=".pdf"
+                 (change)="onFileSelected($event)">
+          <small>Format accepté : PDF</small>
+        </div>
+
+        <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+        <div *ngIf="errorModalMessage" class="alert alert-error">{{ errorModalMessage }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+        <button class="btn-submit"
+                (click)="submitCandidature()"
+                [disabled]="isSubmitting || selectedOffre.statut === 'FERME' || !selectedFile">
+          {{ isSubmitting ? 'Envoi en cours...' : 'Envoyer ma candidature' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<div class="offre-container">
+  <div class="header">
+    <button class="btn-primary" (click)="openCreateForm()">
+      <span>+</span> Nouvelle offre
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    ✓ {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Formulaire -->
+  <div *ngIf="showForm" class="form-card">
+    <h3>{{ formTitle }}</h3>
+
+    <div class="form-group">
+      <label>Titre *</label>
+      <input type="text" [(ngModel)]="currentOffre.titre" placeholder="Ex: Développeur Full Stack">
+    </div>
+
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea [(ngModel)]="currentOffre.description" rows="5"
+        placeholder="Description détaillée..."></textarea>
+    </div>
+
+    <!-- Catégorie -->
+    <div class="form-group">
+      <label>Catégorie *</label>
+      <select [(ngModel)]="currentOffre.categorie">
+        <option value="" disabled>Choisir une catégorie</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+
+    <!-- Mot clé -->
+    <div class="form-group">
+      <label>Mot clé *</label>
+      <input type="text" [(ngModel)]="currentOffre.motCle" placeholder="Ex: Java, Angular">
+    </div>
+
+    <!-- NOUVEAU : Date limite -->
+    <div class="form-group">
+      <label>Date limite</label>
+      <input type="date" [(ngModel)]="currentOffre.dateLimite">
+      <small>Optionnelle. Si vide, l'offre n'expire pas par la date.</small>
+    </div>
+
+    <!-- NOUVEAU : Nombre max de candidatures -->
+    <div class="form-group">
+      <label>Nombre max de candidatures</label>
+      <input type="number" [(ngModel)]="currentOffre.maxCandidatures" min="1">
+      <small>Optionnel. Si vide, pas de limite numérique.</small>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-save" (click)="saveOffre()" [disabled]="loading">
+        {{ loading ? 'Enregistrement...' : (isEditing ? 'Mettre à jour' : 'Créer') }}
+      </button>
+      <button class="btn-cancel" (click)="closeForm()">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading && !offres.length" class="loading">
+    <div class="spinner"></div>
+    <div>Chargement...</div>
+  </div>
+
+  <!-- Liste des offres -->
+  <div *ngIf="!loading && offres.length > 0" class="offres-list">
+    <div class="offre-card" *ngFor="let offre of offres">
+      <div class="card-header">
+        <h3>{{ offre.titre }}</h3>
+        <div class="card-actions">
+          <button class="btn-edit" (click)="openEditForm(offre)"> Modifier</button>
+          <button class="btn-delete" (click)="deleteOffre(offre.id!)"> Supprimer</button>
+        </div>
+      </div>
+
+      <div class="card-description">
+        {{ offre.description }}
+      </div>
+
+      <div class="card-details">
+        <span class="badge categorie"> {{ offre.categorie }}</span>
+        <span class="badge motcle"> {{ offre.motCle }}</span>
+        <!-- NOUVEAU : affichage de la date limite -->
+        <span *ngIf="offre.dateLimite" class="badge date">
+           Limite : {{ offre.dateLimite | date:'dd/MM/yyyy' }}
+        </span>
+        <!-- NOUVEAU : affichage du nombre max de candidatures -->
+        <span *ngIf="offre.maxCandidatures" class="badge max-candidatures">
+           Max : {{ offre.maxCandidatures }} candidatures
+        </span>
+        <!-- NOUVEAU : affichage du statut avec couleur -->
+        <span class="badge statut" [class.ouvert]="offre.statut === 'OUVERT'" [class.ferme]="offre.statut === 'FERME'">
+          {{ offre.statut === 'OUVERT' ? ' Ouvert' : ' Fermé' }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="!loading && offres.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>Aucune offre</h3>
+    <p>Cliquez sur "Nouvelle offre" pour commencer.</p>
+  </div>
+</div>

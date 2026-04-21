@@ -1,0 +1,55 @@
+<div class="mes-candidatures-container">
+  <!-- En-tête -->
+  <div class="header">
+    <div>
+      <h2>Mes candidatures</h2>
+      <p class="subtitle">Suivez l'évolution de vos candidatures</p>
+    </div>
+    <button class="btn-refresh" (click)="refresh()" [disabled]="isLoading">
+      Rafraîchir
+    </button>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <div class="skeleton-table">Chargement...</div>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage" class="alert alert-error">
+    <span>{{ errorMessage }}</span>
+    <button class="btn-retry" (click)="retryLoad()">Réessayer</button>
+  </div>
+
+  <!-- Tableau (sans statut ni score) -->
+  <div *ngIf="!isLoading && !errorMessage && candidatures.length > 0" class="table-responsive">
+    <table class="candidature-table">
+      <thead>
+        <tr>
+          <th>Offre</th>
+          <th>Décision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of candidatures">
+          <td class="offer-cell">{{ c.offreTitle }}</td>
+          <td>
+            <span *ngIf="c.decision" class="decision-badge" [ngClass]="getDecisionClass(c.decision)">
+              {{ c.decision === 'ACCEPTE' ? '✓ Accepté' : (c.decision === 'REFUSE' ? '✗ Refusé' : c.decision) }}
+            </span>
+            <span *ngIf="!c.decision">—</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Vide -->
+  <div *ngIf="!isLoading && !errorMessage && candidatures.length === 0" class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>Aucune candidature</h3>
+    <p>Vous n'avez pas encore postulé.</p>
+    <button class="btn-primary" (click)="goToOffres()">Voir les offres</button>
+  </div>
+</div>

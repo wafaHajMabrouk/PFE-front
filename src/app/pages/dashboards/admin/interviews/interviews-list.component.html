@@ -1,0 +1,69 @@
+<div class="p-6 md:p-8 bg-gradient-to-br from-slate-50 to-gray-100 min-h-screen font-sans">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- En-tête (sans bouton d'action) -->
+    <div>
+      <h1 class="text-3xl font-extrabold text-slate-800">Gestion des entretiens</h1>
+      <p class="text-slate-500">Liste complète de tous les entretiens planifiés</p>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="flex justify-center py-12">
+      <div class="animate-spin rounded-full h-10 w-10 border-4 border-indigo-500 border-t-transparent"></div>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="error" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl">
+      {{ error }}
+    </div>
+
+    <!-- Tableau des entretiens (sans score) -->
+    <div *ngIf="!loading && !error" class="bg-white rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200">
+            <tr>
+              <th class="px-5 py-3 text-left font-semibold text-slate-600">Candidat</th>
+              <th class="px-5 py-3 text-left font-semibold text-slate-600">Recruteur</th>
+              <th class="px-5 py-3 text-left font-semibold text-slate-600">Date & Heure</th>
+              <th class="px-5 py-3 text-left font-semibold text-slate-600">Type</th>
+              <th class="px-5 py-3 text-left font-semibold text-slate-600">Statut</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr *ngFor="let interview of interviews" class="hover:bg-slate-50 transition">
+              <td class="px-5 py-3 font-medium text-slate-800">{{ interview.candidateName || '—' }}</td>
+              <td class="px-5 py-3 text-slate-600">{{ interview.recruteurName || '—' }}</td>
+              <td class="px-5 py-3 text-slate-600">{{ interview.dateHeure | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td class="px-5 py-3">
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium"
+                      [class.bg-blue-100]="interview.type === 'Visio'"
+                      [class.text-blue-700]="interview.type === 'Visio'"
+                      [class.bg-purple-100]="interview.type === 'Présentiel'"
+                      [class.text-purple-700]="interview.type === 'Présentiel'"
+                      [class.bg-gray-100]="!interview.type">
+                  {{ interview.type || 'Non défini' }}
+                </span>
+              </td>
+              <td class="px-5 py-3">
+                <span class="px-2 py-1 rounded-full text-xs font-medium"
+                      [class.bg-yellow-100]="interview.statut === 'PLANIFIE'"
+                      [class.text-yellow-700]="interview.statut === 'PLANIFIE'"
+                      [class.bg-green-100]="interview.statut === 'TERMINE'"
+                      [class.text-green-700]="interview.statut === 'TERMINE'"
+                      [class.bg-red-100]="interview.statut === 'ANNULE'"
+                      [class.text-red-700]="interview.statut === 'ANNULE'">
+                  {{ interview.statut || 'PLANIFIE' }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="interviews.length === 0">
+              <td colspan="5" class="px-5 py-8 text-center text-slate-400">Aucun entretien trouvé</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="user-list-container">
+  <div class="header">
+    <h2>Gestion des utilisateurs</h2>
+    <button class="btn-primary" (click)="createUser()">+ Nouvel utilisateur</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table class="user-table" *ngIf="!loading && users.length > 0">
+    <thead>
+      <tr>
+
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Rôle</th>
+        <th>Actions</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+
+        <td>{{ user.nom }}</td>
+        <td>{{ user.prenom }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ getRoleLabel(user.role) }}</td>
+        <td>{{ user.status }}</td>
+
+<td>
+  <button (click)="editUser(user.id!)">Modifier</button>
+  <button (click)="deleteUser(user.id!)">Supprimer</button>
+
+  <button *ngIf="user.status === 'PENDING'" (click)="approveUser(user.id!)">
+    ✅ Accepter
+  </button>
+
+  <button *ngIf="user.status === 'PENDING'" (click)="rejectUser(user.id!)">
+    ❌ Refuser
+  </button>
+</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && users.length === 0" class="empty">
+    Aucun utilisateur trouvé.
+  </div>
+</div>

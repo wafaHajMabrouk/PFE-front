@@ -1,0 +1,22 @@
+<div class="notifications-container">
+  <div class="header">
+    <h2>Mes notifications</h2>
+    <button class="btn-primary" (click)="markAllAsRead()">Tout marquer lu</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+  <div *ngIf="!loading && notifications.length === 0" class="empty">Aucune notification.</div>
+
+  <div class="notifications-list" *ngIf="!loading && notifications.length > 0">
+    <div *ngFor="let notif of notifications"
+         class="notification-item"
+         [class.unread]="!notif.readed"
+         (click)="markAsRead(notif)">
+      <span class="material-icons" [class]="notif.type.toLowerCase()">{{ getIcon(notif.type) }}</span>
+      <div class="content">
+        <div class="message">{{ notif.message }}</div>
+        <div class="date">{{ notif.dateEnvoi | date:'short' }}</div>
+      </div>
+    </div>
+  </div>
+</div>

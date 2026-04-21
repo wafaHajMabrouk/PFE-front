@@ -1,0 +1,51 @@
+<div class="interviews-page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h2> Entretiens à évaluer</h2>
+  </div>
+
+  <!-- TOAST MESSAGES -->
+  <div class="toast-container">
+    <div *ngIf="successMessage" class="toast success">{{ successMessage }}</div>
+
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="loading">
+     Chargement...
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="calendar-container">
+    <full-calendar #fullcalendar [options]="calendarOptions"></full-calendar>
+  </div>
+
+  <!-- MODAL D'ÉVALUATION -->
+  <div *ngIf="showEvalModal" class="modal-overlay" (click)="closeEvalModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3> Évaluation</h3>
+        <button class="close-btn" (click)="closeEvalModal()">✕</button>
+      </div>
+
+      <div class="modal-body" *ngIf="selectedInterview">
+        <p><strong>Candidat :</strong> {{ selectedInterview.candidateName }}</p>
+        <p><strong>Date :</strong> {{ selectedInterview.dateHeure | date:'dd/MM/yyyy HH:mm' }}</p>
+
+        <label for="score">Score (0-100)</label>
+        <input id="score" type="number" min="0" max="100" [(ngModel)]="evalFormData.score">
+
+        <label for="feedback">Feedback</label>
+        <textarea id="feedback" rows="4" [(ngModel)]="evalFormData.feedback"></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn cancel-btn" (click)="closeEvalModal()">Annuler</button>
+        <button class="btn save-btn" (click)="saveEvaluation()">Enregistrer</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

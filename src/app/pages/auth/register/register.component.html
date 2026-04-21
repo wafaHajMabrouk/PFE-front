@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>Inscription</h2>
+
+  <form (ngSubmit)="register()">
+    <div>
+      <label>Nom *</label>
+      <input type="text" [(ngModel)]="user.nom" name="nom" required>
+    </div>
+    <div>
+      <label>Prénom *</label>
+      <input type="text" [(ngModel)]="user.prenom" name="prenom" required>
+    </div>
+    <div>
+      <label>Email *</label>
+      <input type="email" [(ngModel)]="user.email" name="email" required>
+    </div>
+    <div>
+      <label>Mot de passe *</label>
+      <input type="password" [(ngModel)]="user.password" name="password" required>
+    </div>
+
+    <div>
+      <label>Rôle *</label>
+      <select [(ngModel)]="user.role" name="role" (ngModelChange)="onRoleChange()" required>
+        <option value="CANDIDATE">Candidat</option>
+        <option value="RECRUTEUR">Recruteur</option>
+        <option value="RH">Ressources Humaines</option>
+        <option value="ADMIN">Administrateur</option>
+      </select>
+    </div>
+
+    <!-- CANDIDATE -->
+    <div *ngIf="user.role === 'CANDIDATE'">
+      <h3>Informations candidat</h3>
+      <div><label>Adresse *</label><input type="text" [(ngModel)]="user.adresse" name="adresse" required></div>
+      <div><label>Compétences * (ex: Java, Spring)</label><input type="text" [(ngModel)]="user.competences" name="competences" required></div>
+      <div><label>Niveau d'expérience * (années)</label><input type="text" [(ngModel)]="user.niveauExperience" name="niveauExperience" required></div>
+    </div>
+
+    <!-- RECRUTEUR -->
+    <div *ngIf="user.role === 'RECRUTEUR'">
+      <h3>Informations recruteur</h3>
+      <div><label>Entreprise *</label><input type="text" [(ngModel)]="user.entreprise" name="entreprise" required></div>
+      <div><label>Poste *</label><input type="text" [(ngModel)]="user.poste" name="poste" required></div>
+      <div><label>Site de l'entreprise *</label><input type="text" [(ngModel)]="user.siteEntreprise" name="siteEntreprise" required></div>
+    </div>
+
+    <!-- RH -->
+    <div *ngIf="user.role === 'RH'">
+      <h3>Informations RH</h3>
+      <div><label>Département *</label><input type="text" [(ngModel)]="user.departement" name="departement" required></div>
+      <div><label>Niveau de responsabilité *</label><input type="text" [(ngModel)]="user.niveauResponsabilite" name="niveauResponsabilite" required></div>
+    </div>
+
+    <!-- ADMIN -->
+    <div *ngIf="user.role === 'ADMIN'">
+      <h3>Informations administrateur</h3>
+      <div><label>Département *</label><input type="text" [(ngModel)]="user.departement" name="departement" required></div>
+    </div>
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Inscription en cours...' : 'S\'inscrire' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  </form>
+</div>

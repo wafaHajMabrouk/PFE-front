@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>Connexion</h2>
+  <form (ngSubmit)="login()">
+    <div>
+      <label>Email *</label>
+      <input type="email" [(ngModel)]="credentials.email" name="email" placeholder="exemple@domaine.com" required>
+    </div>
+    <div>
+      <label>Mot de passe *</label>
+      <input type="password" [(ngModel)]="credentials.password" name="password" placeholder="••••••••" required>
+    </div>
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Connexion en cours...' : 'Se connecter' }}
+    </button>
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <p style="text-align: center; margin-top: 1rem;">
+      Pas encore de compte ? <a routerLink="/register">Inscrivez-vous</a>
+    </p>
+  </form>
+</div>
